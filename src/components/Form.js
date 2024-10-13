@@ -1,5 +1,5 @@
 // src/components/Form.js
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { db } from '../firebase';
 import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
 import { ToastContainer, toast } from 'react-toastify'; // Import Toastify
@@ -49,6 +49,10 @@ const Form = () => {
       setLoading(false); // Hide loader after submission
     }
   };
+
+    useEffect(() => {
+        document.title = "Liders School || Register"
+    })
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">

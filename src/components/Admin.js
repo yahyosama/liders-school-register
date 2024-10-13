@@ -9,6 +9,10 @@ const Admin = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+    document.title = "Liders School || Admin"
+    })
+
   // Fetching users
   useEffect(() => {
     const q = query(collection(db, 'users'), orderBy('timestamp', 'desc'));
