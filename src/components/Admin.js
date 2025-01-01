@@ -8,6 +8,7 @@ import 'react-toastify/dist/ReactToastify.css';
 const Admin = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [deleteModal, setDeleteModal] = useState({ isOpen: false, userId: null });
 
   useEffect(() => {
     document.title = "Liders School || Admin";
@@ -21,14 +22,18 @@ const Admin = () => {
     return () => unsubscribe();
   }, []);
 
-  const handleDelete = async (id) => {
+  const handleDelete = async () => {
+    if (!deleteModal.userId) return;
+
     try {
-      await deleteDoc(doc(db, 'users', id));
-      toast.success('Foydalanuvchi o\'chirildi!');
-      console.log('User deleted:', id);
+      await deleteDoc(doc(db, 'users', deleteModal.userId));
+      toast.success("Foydalanuvchi o'chirildi!");
+      console.log('User deleted:', deleteModal.userId);
     } catch (error) {
       console.error('Error deleting user:', error);
-      toast.error('Foydalanuvchini o\'chirishda xato yuz berdi!');
+      toast.error("Foydalanuvchini o'chirishda xato yuz berdi!");
+    } finally {
+      setDeleteModal({ isOpen: false, userId: null });
     }
   };
 
@@ -74,7 +79,7 @@ const Admin = () => {
                   </div>
                   <div className="flex space-x-2 mt-3 sm:mt-0">
                     <button
-                      onClick={() => handleDelete(user.id)}
+                      onClick={() => setDeleteModal({ isOpen: true, userId: user.id })}
                       className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
                     >
                       O'chirish
@@ -89,6 +94,29 @@ const Admin = () => {
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {deleteModal.isOpen && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div className="bg-gray-900 p-6 rounded-lg shadow-lg w-96">
+              <h3 className="text-xl font-bold mb-4 text-white">Tasdiqlash</h3>
+              <p className="mb-4 text-gray-300`">Foydalanuvchini rostan ham o'chirmoqchimisiz?</p>
+              <div className="flex justify-end space-x-4">
+                <button
+                  onClick={() => setDeleteModal({ isOpen: false, userId: null })}
+                  className="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400"
+                >
+                  Bekor qilish
+                </button>
+                <button
+                  onClick={handleDelete}
+                  className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+                >
+                  O'chirish
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </div>
