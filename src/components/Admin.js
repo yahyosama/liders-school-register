@@ -101,7 +101,7 @@ const Admin = () => {
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
             <div className="bg-gray-900 p-6 rounded-lg shadow-lg w-96">
               <h3 className="text-xl font-bold mb-4 text-white">Tasdiqlash</h3>
-              <p className="mb-4 text-gray-300`">Foydalanuvchini rostan ham o'chirmoqchimisiz?</p>
+              <p className="mb-4 text-gray-300">Foydalanuvchini rostan ham o'chirmoqchimisiz?</p>
               <div className="flex justify-end space-x-4">
                 <button
                   onClick={() => setDeleteModal({ isOpen: false, userId: null })}
